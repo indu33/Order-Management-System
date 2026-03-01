@@ -148,6 +148,12 @@ app_license = "mit"
 # Scheduled Tasks
 # ---------------
 
+scheduler_events = {
+    "daily": [
+        "order_management_system.order_management_system.doctype.sales_order.sales_order.send_cancelled_orders_email"
+    ]
+}
+
 # scheduler_events = {
 # 	"all": [
 # 		"order_management_system.tasks.all"

@@ -2,6 +2,26 @@ frappe.ui.form.on("Sales Order", {
  
     refresh: function(frm) {
         calculate_parent_total(frm);
+
+        
+        if (frm.doc.status !== "Confirmed" &&
+            frappe.user.has_role("Sales Manager")) {
+
+            frm.add_custom_button("Confirm", function() {
+
+                frappe.call({
+                    method: "confirm_order",
+                    doc: frm.doc,
+                    callback: function(r) {
+                        if (!r.exc) {
+                            frappe.msgprint("Order Confirmed Successfully");
+                            frm.reload_doc();
+                        }
+                    }
+                });
+
+            }).addClass("btn-primary");
+        }
     },
 
     item_list_add: function(frm) {
@@ -13,6 +33,7 @@ frappe.ui.form.on("Sales Order", {
     }
 
 });
+
 frappe.ui.form.on("Sales Order Item", {
 
     quantity: function(frm, cdt, cdn) {
@@ -24,6 +45,7 @@ frappe.ui.form.on("Sales Order Item", {
     }
 
 });
+
 function calculate_row_total(frm, cdt, cdn) {
 
     let row = locals[cdt][cdn];
@@ -34,6 +56,7 @@ function calculate_row_total(frm, cdt, cdn) {
 
     calculate_parent_total(frm);
 }
+
 function calculate_parent_total(frm) {
 
     let total = 0;
