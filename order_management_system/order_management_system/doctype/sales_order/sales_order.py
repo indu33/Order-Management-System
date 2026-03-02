@@ -32,6 +32,7 @@ class SalesOrder(Document):
         if "Sales Manager" not in frappe.get_roles():
             frappe.throw("Only Sales Manager can confirm this order.")
 
+        
         for row in self.item_list:
             item_doc = frappe.get_doc("Item", row.item_name)
             if row.quantity > item_doc.stock_quantity:
@@ -42,11 +43,15 @@ class SalesOrder(Document):
             item_doc.stock_quantity -= row.quantity
             item_doc.save()
 
+        
         self.status = "Confirmed"
         self.save()
         frappe.db.commit()
 
-        # Send confirmation email directly (no queue)
+        
+        frappe.logger().info(f"Order confirmed: {self.name} for customer {self.customer}")
+
+        
         customer_email = frappe.db.get_value("Customer", self.customer, "email")
         if customer_email:
             frappe.sendmail(
@@ -59,15 +64,13 @@ class SalesOrder(Document):
                     Estimated Delivery Date: <strong>{self.delivery_date}</strong><br><br>
                     Thank you.
                 """,
-                queue=False  # send directly
+                
             )
 
         return "Order Confirmed Successfully"
 
 
-# ---------------------------------------------------
-# Standalone function for daily cancelled orders email
-# ---------------------------------------------------
+
 def send_cancelled_orders_email():
     cancelled_orders = frappe.get_all(
         "Sales Order",
@@ -79,7 +82,7 @@ def send_cancelled_orders_email():
         print("No cancelled orders found.")
         return
 
-    # Build HTML table
+    
     rows = ""
     for order in cancelled_orders:
         rows += f"""
@@ -105,7 +108,7 @@ def send_cancelled_orders_email():
     </table>
     """
 
-    # For testing, send to your email directly
+    
     recipients = ["vanavasamindusri@gmail.com"]
 
     if recipients:
@@ -113,6 +116,6 @@ def send_cancelled_orders_email():
             recipients=recipients,
             subject=f"Daily Cancelled Sales Orders - {nowdate()}",
             message=message,
-              # send immediately
+            
         )
         print(f"Email sent directly to: {recipients}")
