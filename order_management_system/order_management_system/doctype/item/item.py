@@ -5,12 +5,12 @@ from frappe.model.document import Document
 class Item(Document):
 
     def validate(self):
-        # Send email if stock is less than 10
+        
         if self.stock_quantity is not None and self.stock_quantity < 10:
             self.send_low_stock_email()
 
     def send_low_stock_email(self):
-        # Get all Sales Manager emails from Has Role table
+        
         sales_managers = frappe.get_all(
             "Has Role",
             filters={
