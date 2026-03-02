@@ -64,13 +64,18 @@ bench --site order.management install-app order_management_system
 
 Draft → Confirmed → Cancelled
 
-Only users with the Sales Manager role are allowed to confirm orders.
+Only users with the Sales Manager role are allowed to confirm orders. 
+
+<img width="1395" height="859" alt="Screenshot 2026-03-02 115955" src="https://github.com/user-attachments/assets/0a3cfdc5-eb70-4244-b376-b308f2ac1f85" />
+
 
 ---
 
 ## User Permissions
 
 Role-based access control is implemented to ensure that only authorized users can confirm orders and perform restricted actions.
+
+<img width="1319" height="844" alt="Screenshot 2026-03-02 120110" src="https://github.com/user-attachments/assets/ec3d1d9b-bcc2-4739-94cb-7ce617e8edfa" />
 
 ---
 
@@ -93,8 +98,16 @@ api/method/order_management_system.api.get_orders?start_date=YYYY-MM-DD&end_date
 ## Email Automation
 
 * Low stock alerts
+
+  <img width="1414" height="592" alt="image" src="https://github.com/user-attachments/assets/013a5007-2276-4d87-996c-9fb96f9bc0cf" />
+
+  
 * Customer order confirmation emails
-* Daily cancelled orders summary report
+
+  <img width="1398" height="589" alt="image" src="https://github.com/user-attachments/assets/483b03b4-89ea-4167-be33-879bb99886df" />
+
+
+  
 
 ---
 
@@ -120,16 +133,25 @@ A scheduler task is configured to send daily email notifications containing canc
 **Sales Order Summary**
 Includes filters for date range and status.
 
+<img width="1861" height="641" alt="image" src="https://github.com/user-attachments/assets/652d5b77-66f7-44eb-af77-478b27f89093" />
+
+
 ### Query Report
 
 **Sales Orders by Status**
 Displays grouped order counts based on status.
+
+<img width="894" height="409" alt="image" src="https://github.com/user-attachments/assets/7159722e-2f27-4dc1-ad8b-961a3ea213b5" />
+
 
 ---
 
 ## Dashboard Chart
 
 A pie chart was created using the query report to visualize order distribution by status.
+
+<img width="928" height="738" alt="image" src="https://github.com/user-attachments/assets/09555753-fe84-457e-9860-08633ef14e6f" />
+
 
 ---
 
@@ -167,8 +189,5 @@ It is used in patches to fetch frequently accessed lists more efficiently.
 Logging is implemented to track important system events for monitoring and debugging purposes.
 For example, logs are recorded in `sales_order.py` whenever an order is confirmed.
 
----
-
-## Demo Video
 
 
